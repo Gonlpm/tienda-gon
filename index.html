@@ -84,16 +84,23 @@
 
         .admin-access {
             display: inline-block;
-            margin-top: 14px;
-            color: #aab5c7;
+            margin-top: 18px;
+            padding: 12px 20px;
+            background: #101b35;
+            color: #ffffff;
+            border: 1px solid #101b35;
+            border-radius: 8px;
             font-size: 12px;
+            font-weight: 700;
             text-decoration: none;
-            transition: color 0.2s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
         .admin-access:hover {
+            background: #426baf;
+            border-color: #426baf;
             color: #ffffff;
-            text-decoration: underline;
+            transform: translateY(-2px);
         }
 
         @media (max-width: 1050px) {
