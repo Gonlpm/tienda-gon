@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071a33">
+  <meta name="description" content="Panel privado de administración de TIENDA-GON.">
+  <title>TIENDA-GON | Administración</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">TIENDA-GON</a>
+    <span>ADMINISTRACIÓN PRIVADA</span>
+  </header>
+
+  <main class="container">
+
+    <!-- INICIO DE SESIÓN -->
+    <section id="login-section" class="panel login-panel">
+      <p class="eyebrow">ACCESO RESTRINGIDO</p>
+      <h1>Panel de administración</h1>
+      <p>Inicia sesión con tu cuenta de administrador.</p>
+
+      <form id="login-form">
+        <label for="email">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          value="gonlpmlop@gmail.com"
+          required
+        >
+
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Tu contraseña"
+          required
+        >
+
+        <button type="submit">Entrar al panel</button>
+      </form>
+
+      <p id="login-message" class="message"></p>
+    </section>
+
+    <!-- PANEL PRINCIPAL -->
+    <section id="admin-section" hidden>
+
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">TIENDA-GON</p>
+          <h1>Panel de control</h1>
+          <p>Gestiona tu inventario y tus ventas.</p>
+        </div>
+
+        <button id="logout-button" class="secondary">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <!-- RESUMEN DEL INVENTARIO -->
+      <div class="stats">
+        <article class="stat">
+          <span>Productos</span>
+          <strong id="total-products">0</strong>
+        </article>
+
+        <article class="stat">
+          <span>Disponibles</span>
+          <strong id="available-products">0</strong>
+        </article>
+
+        <article class="stat">
+          <span>Reservados</span>
+          <strong id="reserved-products">0</strong>
+        </article>
+
+        <article class="stat">
+          <span>Vendidos</span>
+          <strong id="sold-products">0</strong>
+        </article>
+      </div>
+
+      <!-- INVENTARIO -->
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">INVENTARIO</p>
+            <h2>Productos</h2>
+          </div>
+
+          <button id="refresh-button" class="secondary">
+            Actualizar
+          </button>
+        </div>
+
+        <div id="products-list" class="products-list">
+          Cargando productos...
+        </div>
+      </section>
+
+      <!-- REGISTRAR VENTA MANUAL -->
+      <section class="panel">
+        <p class="eyebrow">VENTAS</p>
+        <h2>Añadir venta de producto</h2>
+
+        <p>
+          Registra un producto que hayas vendido e introduce
+          el importe que realmente has cobrado.
+        </p>
+
+        <form id="sale-form" class="product-form">
+
+          <label for="sale-product">Producto vendido</label>
+          <select id="sale-product" required>
+            <option value="">
+              Cargando productos disponibles...
+            </option>
+          </select>
+
+          <label for="sale-price">Precio final de venta (€)</label>
+          <input
+            id="sale-price"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="Ej. 18,50"
+            required
+          >
+
+          <button type="submit" id="sale-submit-button">
+            Registrar venta
+          </button>
+
+        </form>
+
+        <p id="sale-message" class="message"></p>
+      </section>
+
+      <!-- AÑADIR PRODUCTO -->
+      <section class="panel">
+        <p class="eyebrow">NUEVO PRODUCTO</p>
+        <h2>Añadir producto</h2>
+
+        <form id="product-form" class="product-form">
+
+          <label for="product-name">Nombre</label>
+          <input id="product-name" required>
+
+          <label for="product-description">Descripción</label>
+          <textarea
+            id="product-description"
+            rows="3"
+          ></textarea>
+
+          <label for="product-price">Precio (€)</label>
+          <input
+            id="product-price"
+            type="number"
+            min="0"
+            step="0.01"
+            required
+          >
+
+          <!-- CANTIDAD DISPONIBLE -->
+          <label for="product-stock">Cantidad disponible</label>
+          <input
+            id="product-stock"
+            type="number"
+            min="0"
+            step="1"
+            value="1"
+            placeholder="Ej. 10"
+            required
+          >
+          <small>Indica cuántas unidades tienes disponibles.</small>
+
+          <!-- IMAGEN PRINCIPAL -->
+          <label for="product-image">
+            URL de la imagen principal
+          </label>
+          <input
+            id="product-image"
+            type="url"
+            placeholder="https://..."
+          >
+
+          <!-- FOTOS ADICIONALES -->
+          <details class="photos-details">
+            <summary>
+              Fotos adicionales (opcional) — hasta 10
+            </summary>
+
+            <label for="product-image-2">Foto 2</label>
+            <input id="product-image-2" type="url" placeholder="https://...">
+
+            <label for="product-image-3">Foto 3</label>
+            <input id="product-image-3" type="url" placeholder="https://...">
+
+            <label for="product-image-4">Foto 4</label>
+            <input id="product-image-4" type="url" placeholder="https://...">
+
+            <label for="product-image-5">Foto 5</label>
+            <input id="product-image-5" type="url" placeholder="https://...">
+
+            <label for="product-image-6">Foto 6</label>
+            <input id="product-image-6" type="url" placeholder="https://...">
+
+            <label for="product-image-7">Foto 7</label>
+            <input id="product-image-7" type="url" placeholder="https://...">
+
+            <label for="product-image-8">Foto 8</label>
+            <input id="product-image-8" type="url" placeholder="https://...">
+
+            <label for="product-image-9">Foto 9</label>
+            <input id="product-image-9" type="url" placeholder="https://...">
+
+            <label for="product-image-10">Foto 10</label>
+            <input id="product-image-10" type="url" placeholder="https://...">
+
+            <label for="product-image-11">Foto 11</label>
+            <input id="product-image-11" type="url" placeholder="https://...">
+
+          </details>
+
+          <!-- CATEGORÍA -->
+          <label for="product-category">Sección</label>
+          <select id="product-category" required>
+            <option value="Chuches Gon">Chuches Gon</option>
+            <option value="Sorteos Gon">Sorteos Gon</option>
+            <option value="Vinted">Vinted</option>
+            <option value="Wallapop">Wallapop</option>
+          </select>
+
+          <!-- ENLACE EXTERNO -->
+          <label for="product-external">
+            Enlace externo (opcional)
+          </label>
+          <input
+            id="product-external"
+            type="url"
+            placeholder="https://..."
+          >
+
+          <!-- COSTE -->
+          <label for="product-cost">Coste del producto (€)</label>
+          <input
+            id="product-cost"
+            type="number"
+            min="0"
+            step="0.01"
+            value="0"
+          >
+
+          <button type="submit">
+            Guardar producto
+          </button>
+
+        </form>
+
+        <p id="product-message" class="message"></p>
+      </section>
+
+      <!-- RESULTADOS Y FINANZAS -->
+      <section class="panel">
+        <p class="eyebrow">RESULTADOS</p>
+        <h2>Ventas y gastos</h2>
+
+        <div class="stats">
+
+          <article class="stat">
+            <span>Ingresos</span>
+            <strong id="total-income">0,00 €</strong>
+          </article>
+
+          <article class="stat">
+            <span>Gastos</span>
+            <strong id="total-expenses">0,00 €</strong>
+          </article>
+
+          <article class="stat">
+            <span>Beneficio estimado</span>
+            <strong id="total-profit">0,00 €</strong>
+          </article>
+
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- JAVASCRIPT DEL ADMINISTRADOR -->
+  <script src="admin.js"></script>
+
+</body>
+</html>

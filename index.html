@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TIENDA-GON. Chuches, sorteos y artículos de Vinted y Wallapop.">
+    <meta name="theme-color" content="#071a33">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="TIENDA-GON">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="manifest" href="./manifest.json">
+
+    <title>TIENDA-GON | Tienda exclusiva</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gon-categories {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            margin: 35px 0;
+        }
+
+        .gon-category {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            min-height: 190px;
+            padding: 28px;
+            background: #ffffff;
+            border: 1px solid #e5e9f0;
+            border-radius: 18px;
+            color: #101b35;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gon-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .gon-category.active {
+            border-color: #426baf;
+            box-shadow: 0 0 0 2px rgba(66, 107, 175, 0.15);
+        }
+
+        .gon-category-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .gon-category h3 {
+            font-size: 20px;
+            margin: 0 0 8px;
+        }
+
+        .gon-category p {
+            color: #777f8e;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .category-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #426baf;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        @media (max-width: 1050px) {
+            .gon-categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gon-categories {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .gon-category {
+                min-height: 145px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="announcement">
+        BIENVENIDO A TIENDA-GON
+    </div>
+
+    <header class="header">
+        <a href="#" class="logo">TIENDA-GON<span>.</span></a>
+
+        <nav class="navigation">
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <button class="cart-button" id="cart-button" type="button">
+            <span>Bolsa</span>
+            <span class="cart-number" id="cart-count">0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <span class="eyebrow">BIENVENIDO A NUESTRA TIENDA</span>
+
+                <h1>
+                    Descubre algo<br>
+                    diferente.
+                </h1>
+
+                <p>
+                    Chuches, sorteos y artículos especiales.
+                    Todo en un mismo lugar.
+                </p>
+
+                <a href="#productos" class="primary-button">
+                    Explorar tienda
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85"
+                    alt="Selección de productos TIENDA-GON"
+                >
+
+                <div class="image-label">
+                    <span>TIENDA-GON</span>
+                    <span>UNA TIENDA DIFERENTE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature">
+                <span class="feature-icon">✦</span>
+                <div>
+                    <h3>Selección especial</h3>
+                    <p>Productos seleccionados.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">◇</span>
+                <div>
+                    <h3>Variedad</h3>
+                    <p>Diferentes categorías.</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <span class="feature-icon">↗</span>
+                <div>
+                    <h3>Experiencia sencilla</h3>
+                    <p>Todo en un mismo sitio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog" id="productos">
+            <div class="catalog-heading">
+                <div>
+                    <span class="eyebrow">NUESTRAS SECCIONES</span>
+                    <h2>Explora TIENDA-GON.</h2>
+                    <p>Elige la sección que quieras descubrir.</p>
+                </div>
+
+                <span class="catalog-count">4 SECCIONES</span>
+            </div>
+
+            <div class="gon-categories">
+
+                <a href="#product-list" class="gon-category">
+                    <span class="category-label">01 / DULCES</span>
+                    <span class="gon-category-icon">🍬</span>
+                    <h3>Chuches Gon</h3>
+                    <p>Golosinas, caramelos, chocolates y mucho más.</p>
+                </a>
+
+                <a href="#product-list" class="gon-category">
+                    <span class="category-label">02 / PREMIOS</span>
+                    <span class="gon-category-icon">🎁</span>
+                    <h3>Sorteos Gon</h3>
+                    <p>Descubre nuestros sorteos y premios disponibles.</p>
+                </a>
+
+                <a href="#product-list" class="gon-category">
+                    <span class="category-label">03 / VINTED</span>
+                    <span class="gon-category-icon">👕</span>
+                    <h3>Vinted</h3>
+                    <p>Descubre nuestros artículos disponibles en Vinted.</p>
+                </a>
+
+                <a href="#product-list" class="gon-category">
+                    <span class="category-label">04 / WALLAPOP</span>
+                    <span class="gon-category-icon">🛍️</span>
+                    <h3>Wallapop</h3>
+                    <p>Encuentra nuestros artículos publicados en Wallapop.</p>
+                </a>
+
+            </div>
+
+            <div class="search-container">
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Buscar un producto..."
+                    aria-label="Buscar productos"
+                >
+                <span>⌕</span>
+            </div>
+
+            <p id="products-status" role="status" aria-live="polite">
+                Preparando catálogo...
+            </p>
+
+            <div class="products" id="product-list"></div>
+
+            <p class="empty-message" id="empty-message" hidden>
+                No hemos encontrado productos.
+            </p>
+        </section>
+
+        <section class="statement" id="nosotros">
+            <span class="eyebrow">NUESTRA FILOSOFÍA</span>
+
+            <h2>
+                Cuatro secciones.<br>
+                Un mismo lugar.
+            </h2>
+
+            <p>
+                En TIENDA-GON queremos ofrecerte una experiencia
+                sencilla, diferente y especial.
+            </p>
+
+            <a href="#productos" class="light-button">
+                Explorar secciones →
+            </a>
+        </section>
+
+        <section class="contact" id="contacto">
+            <span class="eyebrow">ESTAMOS PARA AYUDARTE</span>
+
+            <h2>¿Hablamos?</h2>
+
+            <p>
+                Si tienes alguna pregunta, estaremos encantados de ayudarte.
+            </p>
+
+            <a href="mailto:gonlpmlop@gmail.com" class="contact-link">
+                Contactar con TIENDA-GON →
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="logo footer-logo">TIENDA-GON<span>.</span></a>
+
+        <p>Una tienda diferente.</p>
+
+        <p class="copyright">
+            © 2026 TIENDA-GON. Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Tu bolsa</h2>
+
+            <button
+                id="close-cart"
+                class="close-button"
+                type="button"
+                aria-label="Cerrar carrito"
+            >
+                ✕
+            </button>
+        </div>
+
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Tu bolsa está vacía.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">0,00 €</strong>
+            </div>
+
+            <button
+                id="checkout-button"
+                class="checkout-button"
+                type="button"
+            >
+                Continuar
+            </button>
+
+            <p class="cart-note">
+                Los métodos de pago se habilitarán próximamente.
+            </p>
+        </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const SUPABASE_URL = "https://redozhixbotczclxtdug.supabase.co";
+
+        const SUPABASE_PUBLISHABLE_KEY =
+            "sb_publishable_JpR7uKrZh3im3adgym89qQ_ME0yROwg";
+
+        window.supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
+
+        console.log("TIENDA-GON: cliente de Supabase inicializado.");
+    </script>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Registro del sistema de aplicación instalable
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then((registration) => {
+                        console.log(
+                            "TIENDA-GON: aplicación preparada.",
+                            registration.scope
+                        );
+                    })
+                    .catch((error) => {
+                        console.error(
+                            "Error al preparar la aplicación:",
+                            error
+                        );
+                    });
+            });
+        }
+    </script>
+
+</body>
+</html>
