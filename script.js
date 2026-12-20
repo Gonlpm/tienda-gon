@@ -1435,8 +1435,258 @@ document.addEventListener("keydown", event => {
 searchInput.addEventListener("input", renderCatalog);
 
 // =====================================
-// CONTINUAR COMPRA
+// CHECKOUT Y CREACIÓN DE PEDIDOS
 // =====================================
+
+const CREATE_ORDER_FUNCTION = CESTA_URL + "/functions/v1/crear-pedido-tienda";
+
+function createCheckoutModal() {
+    if (document.getElementById("gon-checkout-modal")) return;
+
+    const style = document.createElement("style");
+    style.textContent = `
+        #gon-checkout-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10060;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(3, 12, 27, .78);
+        }
+        #gon-checkout-modal.active { display: flex; }
+        .gon-checkout-box {
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 560px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 26px;
+            background: #fff;
+            color: #101b35;
+            border-radius: 18px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.28);
+        }
+        .gon-checkout-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .gon-checkout-head h2 { margin: 0; font-size: 23px; }
+        .gon-checkout-close {
+            border: 0; border-radius: 50%; width: 36px; height: 36px;
+            background: #eef1f5; color: #101b35; font-size: 18px; cursor: pointer;
+        }
+        .gon-checkout-box label {
+            display: block; margin: 13px 0 7px; font-size: 13px; font-weight: 700;
+        }
+        .gon-checkout-box input, .gon-checkout-box textarea {
+            box-sizing: border-box; width: 100%; padding: 12px;
+            border: 1px solid #dce1e9; border-radius: 9px;
+            font: inherit; color: #101b35;
+        }
+        .gon-checkout-box textarea { min-height: 78px; resize: vertical; }
+        .gon-checkout-choice {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 12px; margin: 8px 0; border: 1px solid #dce1e9;
+            border-radius: 10px; cursor: pointer;
+        }
+        .gon-checkout-choice input { width: auto; margin-top: 3px; }
+        .gon-checkout-choice span { display: block; }
+        .gon-checkout-choice small { display: block; margin-top: 3px; color: #687386; font-weight: 400; }
+        .gon-checkout-summary {
+            margin-top: 18px; padding: 15px; border-radius: 12px;
+            background: #f3f5f8;
+        }
+        .gon-checkout-summary p {
+            display: flex; justify-content: space-between; gap: 12px; margin: 7px 0;
+        }
+        .gon-checkout-summary .grand-total {
+            padding-top: 10px; margin-top: 10px; border-top: 1px solid #d8dee8;
+            font-size: 18px; font-weight: 800;
+        }
+        .gon-checkout-submit {
+            width: 100%; margin-top: 18px; padding: 14px;
+            border: 0; border-radius: 10px; background: #071a33;
+            color: #fff; font-weight: 800; cursor: pointer;
+        }
+        .gon-checkout-submit:disabled { opacity: .6; cursor: wait; }
+        .gon-checkout-message { min-height: 18px; color: #a12626; font-size: 13px; line-height: 1.5; }
+        @media(max-width:600px) { .gon-checkout-box { padding: 20px; } }
+    `;
+    document.head.appendChild(style);
+
+    const modal = document.createElement("div");
+    modal.id = "gon-checkout-modal";
+    modal.innerHTML = `
+        <div class="gon-checkout-box">
+            <div class="gon-checkout-head">
+                <h2>Finalizar compra</h2>
+                <button class="gon-checkout-close" id="gon-checkout-close" type="button" aria-label="Cerrar">✕</button>
+            </div>
+            <form id="gon-checkout-form">
+                <strong>¿Cómo quieres recibir tu pedido?</strong>
+                <label class="gon-checkout-choice">
+                    <input type="radio" name="delivery_method" value="pickup" checked>
+                    <span>Recogida en persona<small>Gratis.</small></span>
+                </label>
+                <label class="gon-checkout-choice">
+                    <input type="radio" name="delivery_method" value="home_delivery">
+                    <span>Envío a domicilio<small>4,99 €. Gratis en pedidos de 40 € o más.</small></span>
+                </label>
+                <div id="gon-shipping-fields" hidden>
+                    <label for="gon-shipping-address">Dirección completa de entrega</label>
+                    <textarea id="gon-shipping-address" placeholder="Calle, número, piso, código postal y localidad"></textarea>
+                </div>
+
+                <div style="margin-top:20px"><strong>¿Cómo quieres pagar?</strong></div>
+                <label class="gon-checkout-choice">
+                    <input type="radio" name="payment_method" value="bizum" checked>
+                    <span>Bizum<small>El pago quedará pendiente de confirmación.</small></span>
+                </label>
+                <label class="gon-checkout-choice">
+                    <input type="radio" name="payment_method" value="bank_transfer">
+                    <span>Transferencia bancaria<small>El pago quedará pendiente de confirmación.</small></span>
+                </label>
+
+                <label for="gon-customer-note">Nota del pedido (opcional)</label>
+                <textarea id="gon-customer-note" placeholder="Indicaciones para preparar o entregar el pedido"></textarea>
+
+                <div class="gon-checkout-summary">
+                    <p><span>Productos</span><strong id="gon-checkout-subtotal">0,00 €</strong></p>
+                    <p><span>Envío</span><strong id="gon-checkout-shipping">Gratis</strong></p>
+                    <p class="grand-total"><span>Total</span><strong id="gon-checkout-total">0,00 €</strong></p>
+                </div>
+                <p class="gon-checkout-message" id="gon-checkout-message" role="status"></p>
+                <button class="gon-checkout-submit" id="gon-checkout-submit" type="submit">CONFIRMAR PEDIDO</button>
+            </form>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById("gon-checkout-close").addEventListener("click", closeCheckoutModal);
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeCheckoutModal();
+    });
+
+    modal.querySelectorAll('input[name="delivery_method"]').forEach(input => {
+        input.addEventListener("change", updateCheckoutSummary);
+    });
+    document.getElementById("gon-checkout-form").addEventListener("submit", submitCheckout);
+}
+
+function getCartSubtotal() {
+    return cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? Math.round(product.price * 100) * item.quantity : 0);
+    }, 0);
+}
+
+function updateCheckoutSummary() {
+    const subtotalCents = getCartSubtotal();
+    const delivery = document.querySelector('input[name="delivery_method"]:checked')?.value || "pickup";
+    const shippingCents = delivery === "home_delivery" && subtotalCents < 4000 ? 499 : 0;
+
+    document.getElementById("gon-shipping-fields").hidden = delivery !== "home_delivery";
+    document.getElementById("gon-shipping-address").required = delivery === "home_delivery";
+    document.getElementById("gon-checkout-subtotal").textContent = formatPrice(subtotalCents / 100);
+    document.getElementById("gon-checkout-shipping").textContent =
+        shippingCents === 0 ? "Gratis" : formatPrice(shippingCents / 100);
+    document.getElementById("gon-checkout-total").textContent =
+        formatPrice((subtotalCents + shippingCents) / 100);
+}
+
+function openCheckoutModal() {
+    createCheckoutModal();
+    document.getElementById("gon-checkout-message").textContent = "";
+    document.getElementById("gon-checkout-form").reset();
+    updateCheckoutSummary();
+    document.getElementById("gon-checkout-modal").classList.add("active");
+}
+
+function closeCheckoutModal() {
+    document.getElementById("gon-checkout-modal")?.classList.remove("active");
+}
+
+async function submitCheckout(event) {
+    event.preventDefault();
+
+    if (!isLoggedIn()) {
+        closeCheckoutModal();
+        openAuthModal("choice");
+        return;
+    }
+
+    const form = document.getElementById("gon-checkout-form");
+    const submit = document.getElementById("gon-checkout-submit");
+    const message = document.getElementById("gon-checkout-message");
+    const deliveryMethod = form.querySelector('input[name="delivery_method"]:checked')?.value;
+    const paymentMethod = form.querySelector('input[name="payment_method"]:checked')?.value;
+    const address = document.getElementById("gon-shipping-address").value.trim();
+
+    if (deliveryMethod === "home_delivery" && address.length < 8) {
+        message.textContent = "Escribe la dirección completa para el envío.";
+        return;
+    }
+
+    submit.disabled = true;
+    submit.textContent = "REGISTRANDO PEDIDO...";
+    message.style.color = "#536078";
+    message.textContent = "Comprobando productos y registrando tu pedido...";
+
+    try {
+        const response = await fetch(CREATE_ORDER_FUNCTION, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": CESTA_ANON_KEY,
+                "Authorization": "Bearer " + customerSession.access_token
+            },
+            body: JSON.stringify({
+                items: cart.map(item => ({ id: item.id, quantity: item.quantity })),
+                delivery_method: deliveryMethod,
+                shipping_address: deliveryMethod === "home_delivery"
+                    ? { address: address }
+                    : null,
+                payment_method: paymentMethod,
+                customer_note: document.getElementById("gon-customer-note").value.trim()
+            })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success || !result.order) {
+            throw new Error(result.error || "No se ha podido registrar el pedido.");
+        }
+
+        const order = result.order;
+        cart = [];
+        saveCart();
+        updateCart();
+        closeCheckoutModal();
+        closeCartDrawer();
+
+        alert(
+            "¡Pedido registrado!\n\n" +
+            "Número de pedido: " + (order.order_number || order.id) + "\n" +
+            "Productos: " + formatPrice(Number(order.subtotal) || 0) + "\n" +
+            "Envío: " + (Number(order.shipping_cost) === 0 ? "Gratis" : formatPrice(Number(order.shipping_cost))) + "\n" +
+            "TOTAL: " + formatPrice(Number(order.total) || 0) + "\n\n" +
+            "Método de pago: " + (paymentMethod === "bizum" ? "Bizum" : "Transferencia bancaria") + "\n" +
+            "Estado: pendiente de confirmación.\n\n" +
+            "Te indicaremos los datos para completar el pago."
+        );
+    } catch (error) {
+        console.error("Error registrando pedido:", error);
+        message.style.color = "#a12626";
+        message.textContent = error.message || "Ha ocurrido un error. Inténtalo de nuevo.";
+    } finally {
+        submit.disabled = false;
+        submit.textContent = "CONFIRMAR PEDIDO";
+    }
+}
 
 checkoutButton.addEventListener("click", () => {
     if (cart.length === 0) {
@@ -1444,22 +1694,14 @@ checkoutButton.addEventListener("click", () => {
         return;
     }
 
-    // El inicio de sesión se exige únicamente al pagar.
     if (!isLoggedIn()) {
         closeCartDrawer();
         openAuthModal("choice");
-        alert("Para continuar con el pago, inicia sesión o crea una cuenta.");
+        alert("Para continuar con el pedido, inicia sesión o crea una cuenta.");
         return;
     }
 
-    alert(
-        "Tu sesión está activa.\n\n" +
-        "Cliente: " + getCustomer().codigo_cliente + "\n" +
-        "Productos: " +
-        cart.reduce((sum, item) => sum + item.quantity, 0) +
-        "\nTotal orientativo: " + cartTotal.textContent +
-        "\n\nLa creación segura de pedidos y el pago todavía se están conectando."
-    );
+    openCheckoutModal();
 });
 
 // =====================================
