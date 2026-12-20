@@ -1,12 +1,12 @@
 
-const CACHE_NAME = "tienda-gon-v2";
+const CACHE_NAME = "tienda-gon-v3";
 
 const APP_FILES = [
     "./",
     "./index.html",
     "./manifest.json",
     "./style.css",
-    "./script.js",
+    "./script.js?v=20261220-2",
     "./icon-192.png",
     "./icon-512.png"
 ];
