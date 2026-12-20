@@ -1552,6 +1552,15 @@ function createCheckoutModal() {
                     <span>Transferencia bancaria<small>El pago quedará pendiente de confirmación.</small></span>
                 </label>
 
+                <div id="gon-bizum-details" hidden style="margin-top:12px;padding:15px;border:1px solid #dce1e9;border-radius:12px;background:#f7f9fc">
+                    <strong>Datos para pagar por Bizum</strong>
+                    <p style="margin:10px 0 5px;color:#536078;font-size:13px">Envía el Bizum a este número:</p>
+                    <p style="margin:0;font-size:22px;font-weight:800;letter-spacing:.5px">686 348 988</p>
+                    <p style="margin:12px 0 4px;color:#536078;font-size:13px">Importe exacto que debes enviar:</p>
+                    <p id="gon-bizum-amount" style="margin:0;font-size:24px;font-weight:800;color:#174b35">0,00 €</p>
+                    <small style="display:block;margin-top:10px;color:#687386;line-height:1.5">Realiza el Bizum después de confirmar el pedido. El pedido quedará pendiente hasta que comprobemos el ingreso.</small>
+                </div>
+
                 <label for="gon-customer-note">Nota del pedido (opcional)</label>
                 <textarea id="gon-customer-note" placeholder="Indicaciones para preparar o entregar el pedido"></textarea>
 
@@ -1572,7 +1581,7 @@ function createCheckoutModal() {
         if (event.target === modal) closeCheckoutModal();
     });
 
-    modal.querySelectorAll('input[name="delivery_method"]').forEach(input => {
+    modal.querySelectorAll('input[name="delivery_method"], input[name="payment_method"]').forEach(input => {
         input.addEventListener("change", updateCheckoutSummary);
     });
     document.getElementById("gon-checkout-form").addEventListener("submit", submitCheckout);
@@ -1589,7 +1598,11 @@ function updateCheckoutSummary() {
     const subtotalCents = getCartSubtotal();
     const delivery = document.querySelector('input[name="delivery_method"]:checked')?.value || "pickup";
     const shippingCents = delivery === "home_delivery" && subtotalCents < 4000 ? 499 : 0;
+    const totalCents = subtotalCents + shippingCents;
+    const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || "bizum";
 
+    document.getElementById("gon-bizum-details").hidden = paymentMethod !== "bizum";
+    document.getElementById("gon-bizum-amount").textContent = formatPrice(totalCents / 100);
     document.getElementById("gon-shipping-fields").hidden = delivery !== "home_delivery";
     document.getElementById("gon-shipping-address").required = delivery === "home_delivery";
     document.getElementById("gon-checkout-subtotal").textContent = formatPrice(subtotalCents / 100);
