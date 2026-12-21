@@ -1548,8 +1548,8 @@ function createCheckoutModal() {
                     <span>Bizum<small>El pago quedará pendiente de confirmación.</small></span>
                 </label>
                 <label class="gon-checkout-choice">
-                    <input type="radio" name="payment_method" value="bank_transfer">
-                    <span>Transferencia bancaria<small>El pago quedará pendiente de confirmación.</small></span>
+                    <input type="radio" name="payment_method" value="cash">
+                    <span>Efectivo<small>Solo disponible para recogida y pago en mano.</small></span>
                 </label>
 
                 <div id="gon-bizum-details" hidden style="margin-top:12px;padding:15px;border:1px solid #dce1e9;border-radius:12px;background:#f7f9fc">
@@ -1599,7 +1599,16 @@ function updateCheckoutSummary() {
     const delivery = document.querySelector('input[name="delivery_method"]:checked')?.value || "pickup";
     const shippingCents = delivery === "home_delivery" && subtotalCents < 4000 ? 499 : 0;
     const totalCents = subtotalCents + shippingCents;
-    const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || "bizum";
+    let paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || "bizum";
+    const cashOption = document.querySelector('input[name="payment_method"][value="cash"]');
+    const cashLabel = cashOption?.closest(".gon-checkout-choice");
+
+    if (cashLabel) cashLabel.hidden = delivery !== "pickup";
+    if (delivery !== "pickup" && paymentMethod === "cash") {
+        const bizumOption = document.querySelector('input[name="payment_method"][value="bizum"]');
+        if (bizumOption) bizumOption.checked = true;
+        paymentMethod = "bizum";
+    }
 
     document.getElementById("gon-bizum-details").hidden = paymentMethod !== "bizum";
     document.getElementById("gon-bizum-amount").textContent = formatPrice(totalCents / 100);
